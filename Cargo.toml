@@ -1,0 +1,35 @@
+[package]
+name = "bisbee"
+description = "A Matrix chat app made of liquid glass"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+dirs = "6"
+emojis = "0.9"
+futures-channel = "0.3"
+futures-util = "0.3"
+# HavasuUI's own GPUI, with glass. It has to come from the same place as HavasuUI.
+gpui = { git = "https://github.com/pinaltech/Havasu-UI" }
+havasu_ui = { git = "https://github.com/pinaltech/Havasu-UI" }
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+jiff = "0.2"
+linkify = "0.10"
+matrix-sdk = { version = "0.21", default-features = false, features = ["automatic-room-key-forwarding", "bundled-sqlite", "e2e-encryption", "markdown", "rustls-aws-lc-rs", "sqlite", "sso-login"] }
+matrix-sdk-ui = "0.21"
+mime = "0.3"
+mime_guess = "2"
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-segmentation = "1.11"
+
+# GPUI is unpleasantly slow without optimizations, and nobody debugs into it from here.
+[profile.dev.package."*"]
+opt-level = 2
